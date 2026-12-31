@@ -17,9 +17,10 @@ updated: 2026-12-31
 
 | Gap ID | Category | Description | Priority | Status |
 | --- | --- | --- | --- | --- |
-| `OBPS-GAP-001` | Pending Sources | Google Docs links for the unfinished **User Manual** (`SRC-GDOC-001`) and **Purchase Order** (`SRC-GDOC-002`) not yet shared. | High | Open |
-| `OBPS-GAP-002` | Pending Credentials | Staging test credentials for Admin, Owner, Evaluators, Inspector, Master Plumber, Receiver, Assessor, and Building Official not yet populated in `Local Accounts Vault`. | High | Open |
-| `OBPS-GAP-003` | GitHub Remote | New GitHub repository URL for `Surigao OBPS` not yet created/provided for `git remote add origin` and push. | Medium | Open |
-| `OBPS-GAP-004` | Scope Clarification | Confirm whether **`Evaluator — Fire`** is required inside OBPS staging or handled externally. | Medium | Open |
-| `OBPS-GAP-005` | Workflow Verification | Exact routing sequence, evaluation forms, fee assessment formulas, and permit outputs remain unverified until live testing across roles completes. | High | Open |
-| `OBPS-GAP-006` | Registration Gate | Demo `Representative` self-registration requires PRC/PTR/TIN fields + PDF upload (max 10 MB); confirm whether to register using clearly labeled staging test data + sample PDF, or register a `Building Owner` account first (no upload required). | Medium | Open |
+| `OBPS-GAP-001` | Pending Sources | Process Flow & Unfinished Manual (`SRC-GDOC-001`) **ingested**; **Purchase Order** Google Doc (`SRC-GDOC-002`) still pending URL. | Low | Partially Resolved |
+| `OBPS-GAP-002` | Pending Credentials | Staging test credentials for Admin, Evaluators, Inspector, Master Plumber, Receiver, Assessor, Building Official, and 5 flowchart roles not yet populated in `Local Accounts Vault`. | High | Open |
+| `OBPS-GAP-003` | GitHub Sync Pending | `.obsidian/plugins/git-obsi-sync` mirrored targeting `Ejieeeee/obsidian-surigao-obps` (`.obsidian/` gitignored); pending first open/sync inside Obsidian desktop app. | Medium | Open |
+| `OBPS-GAP-004` | Scope Clarification | **`Evaluator — Fire` (`Fire Marshal — FSEC`)** confirmed required for **Building & Occupancy** permits and omitted on **Standalone** permits (`SRC-GDOC-001`). | — | **Resolved** |
+| `OBPS-GAP-005` | Workflow Verification | Official swimlane flows documented ([[OBPS Process Flows Reference]]); live authenticated end-to-end execution across roles still pending credentials. | High | Open |
+| `OBPS-GAP-006` | Registration Gate | Demo `Representative` self-registration requires PRC/PTR/TIN fields + PDF upload (max 10 MB); `Building Owner` requires no upload. | Medium | Open |
+| `OBPS-GAP-007` | Email Verification Gate | **`user-confirmed`:** Applicant self-registration requires a **legitimate verifiable email** — accounts **cannot log in** without clicking the confirmation email. `Admin` can resend confirmation emails (`Registration Flow` Step 5) and create internal roles (`Manage Accounts`). | High | Open |

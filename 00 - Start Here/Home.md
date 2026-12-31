@@ -21,8 +21,10 @@ Centralized, sanitized Obsidian knowledge vault for the **Surigao City Online Bu
 ## Start Here
 - [[OBPS Project Plan]] — Phased test-first → document → GitHub → video roadmap
 - [[OBPS Staging Initial Discovery]] — Verified read-only findings from `https://sobpsstaging.poolreno.com/`
-- [[OBPS Roles Slot Matrix]] — Sanitized catalog of all **16 OBPS roles**
-- [[Source Inventory]] — Staging URL & pending Google Docs references
+- [[OBPS Process Flows Reference]] — All **6 official process flows** (Registration, Status, Building, Occupancy, Standalone, Admin)
+- [[OBPS Roles Slot Matrix]] — Sanitized catalog of all **21 tracked OBPS roles** (16 requested + 5 flowchart-confirmed)
+- [[SRC-GDOC-001 OBPS Process Flow and Unfinished Manual]] — Google Doc reference & manual form fields
+- [[Source Inventory]] — Staging URL & Google Docs references
 - [[Knowledge Gaps Register]] — Open items, pending credentials, and blockers
 
 ## AI Memory & Governance
