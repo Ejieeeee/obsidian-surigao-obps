@@ -1,0 +1,34 @@
+# Secrets & Credentials (NEVER commit)
+.env
+.env.*
+*credential*
+*credentials*
+*secret*
+*secrets*
+*password*
+*passwords*
+*accounts*
+*.p12
+*.pfx
+*.key
+*.pem
+
+# Heavy Media & Video Artifacts (Zero-Bloat Policy)
+*.mp4
+*.webm
+*.mov
+*.mkv
+*.avi
+*.wav
+*.mp3
+*.flac
+*.m4a
+clips/
+exports/
+archive/
+
+# Local / Editor Temp
+.trash/
+node_modules/
+.DS_Store
+Thumbs.db
