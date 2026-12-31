@@ -23,24 +23,24 @@ Sanitized matrix of **all 22 exact system roles** confirmed live inside `/admin/
 | 0 | `Superadmin` *(not listed in 40-row table)* | 1 | — | **Stored in Local Accounts Vault** (verified login) |
 | 1 | `Admin` | 1 | No (0/1) | **Stored in Local Accounts Vault** |
 | 2 | `Applicant` *(self-registered; not in Add Account dropdown)* | 19 | No (0/19) | Demo **`Owner`** account (`Juan Dela Cruz`) stored in `Local Accounts Vault` — authorized for all application types (`DEC-04`) |
-| 3 | `Pre-Evaluator` | 1 | Yes (1/1) | Existing account in staging (creds pending) |
-| 4 | `Inspector` (`#9`) | 1 | Yes (1/1) | Existing account in staging (prerequisite lock `OBPS-BR-002`) |
-| 5 | `Assessor` (`OCBO Assessor`) | 1 | Yes (1/1) | Existing account in staging |
-| 6 | `Geodetic Engr. Evaluator` (`#1`) | 1 | Yes (1/1) | Existing account in staging |
-| 7 | `Architect Evaluator` (`#2`) | 2 | Yes (2/2) | 2 existing accounts in staging |
-| 8 | `Civil / Structural Engr. Evaluator` (`#3`) | 2 | Yes (2/2) | 2 existing accounts in staging |
-| 9 | `Sanitary Engr. Evaluator` (`#4`) | 1 | Yes (1/1) | Existing account in staging |
-| 10 | `Electrical Engr. Evaluator` (`#5`) | 1 | Yes (1/1) | Existing account in staging |
-| 11 | `Electronics Engr. Evaluator` (`#6`) | 1 | Yes (1/1) | Existing account in staging |
-| 12 | `Mechanical Engr. Evaluator` (`#7`) | 1 | Yes (1/1) | Existing account in staging |
-| 13 | `Building Official` | 1 | Yes (1/1) | Existing account in staging |
-| 14 | `Fire Evaluator` (`#8` `Fire Marshal — FSEC`) | 1 | Yes (1/1) | Existing account in staging (post-payment gate `OBPS-BR-003`) |
-| 15 | `Receiver` | 1 | Yes (1/1) | Existing account in staging (`For Receiving` queue only) |
-| 16 | `Zoning Evaluator` (`#10`) | 2 | Yes (2/2) | 2 existing accounts in staging |
+| 3 | `Pre-Evaluator` | 1 | Yes (1/1) | **Stored in Local Accounts Vault** |
+| 4 | `Inspector` (`#9`) | 1 | Yes (1/1) | **Stored in Local Accounts Vault** (prerequisite lock `OBPS-BR-002`) |
+| 5 | `Assessor` (`OCBO Assessor`) | 1 | Yes (1/1) | **Stored in Local Accounts Vault** |
+| 6 | `Geodetic Engr. Evaluator` (`#1`) | 1 | Yes (1/1) | **Stored in Local Accounts Vault** |
+| 7 | `Architect Evaluator` (`#2`) | 2 | Yes (2/2) | **Stored in Local Accounts Vault** |
+| 8 | `Civil / Structural Engr. Evaluator` (`#3`) | 2 | Yes (2/2) | **Stored in Local Accounts Vault** |
+| 9 | `Sanitary Engr. Evaluator` (`#4`) | 1 | Yes (1/1) | **Stored in Local Accounts Vault** |
+| 10 | `Electrical Engr. Evaluator` (`#5`) | 1 | Yes (1/1) | **Stored in Local Accounts Vault** |
+| 11 | `Electronics Engr. Evaluator` (`#6`) | 1 | Yes (1/1) | **Stored in Local Accounts Vault** |
+| 12 | `Mechanical Engr. Evaluator` (`#7`) | 1 | Yes (1/1) | **Stored in Local Accounts Vault** |
+| 13 | `Building Official` | 1 | Yes (1/1) | **Stored in Local Accounts Vault** (incl. P12 signing password) |
+| 14 | `Fire Evaluator` (`#8` `Fire Marshal — FSEC`) | 1 | Yes (1/1) | **Stored in Local Accounts Vault** (post-payment gate `OBPS-BR-003`) |
+| 15 | `Receiver` | 1 | Yes (1/1) | **Stored in Local Accounts Vault** (`For Receiving` queue only) |
+| 16 | `Zoning Evaluator` (`#10`) | 2 | Yes (2/2) | **Stored in Local Accounts Vault** |
 | 17 | `Officer In Charge` | **0** | — | **Ready for assigning** (do not create per `DEC-03`) |
 | 18 | `Chief, Inspection and Enforcement Division` *(`Chief PID`)* | **0** | — | **Ready for assigning** (do not create per `DEC-03`) |
 | 19 | `Chief, Processing and Evaluation Division` *(`Chief PED`)* | **0** | — | **Ready for assigning** (do not create per `DEC-03`) |
-| 20 | `Master Plumber` | 2 | Yes (2/2) | 2 existing accounts in staging (`OBPS-BR-004`) |
+| 20 | `Master Plumber` | 2 | Yes (2/2) | **Stored in Local Accounts Vault** (`OBPS-BR-004`) |
 | 21 | `City Assessors Officer` | 1 | No (0/1) | Existing account in staging (read-only approved permits) |
 
 > [!important] Live Coverage Summary

@@ -38,7 +38,7 @@ Strictly limited to routes and API endpoints directly observed on `https://sobps
 - `/myprofile` — Owner Profile & Change Password
 - `/faqs` — 23 FAQ Accordions (5 sections)
 - `/application/feedback/form` — Client Feedback Portal
-- **Building:** `/application/unified/building/single/`, `.../projectregistration/`, `/application/unified/building/checklist/{preevaluation,buildingpermit,otherpermits,otheruploads}/`
+- **Building:** `/application/unified/building/single/`, `.../projectregistration/`, `/application/unified/building/checklist/{preevaluation,buildingpermit,otherpermits,otheruploads}/`, `/application/unified/building/scheduleavisit`, `/application/unified/building/proceedtopayment`
 - **Occupancy:** `/application/unified/occupancy/single/`, `/application/unified/occupancy/checklist/{electricalpermit,mechanicalpermit,electronicspermit,sanitarypermit,civilstructuralpermit,architecturepermit,completion,occupancy,otheruploads}`
 - **Standalone:**
   - `/application/standalone/demolition/` (`.../checklist/demolitionpermit`, `.../otheruploads`)
@@ -52,6 +52,9 @@ Strictly limited to routes and API endpoints directly observed on `https://sobps
 - `/admin/evaluation/`
 - `/admin/assessment/`
 - `/admin/permit/`
+- `/admin/issuance/` *(Building Official & Superadmin issuance queue)*
+- `/admin/preevaluation/application` · `/admin/preevaluation/checklistrecommendation`
+- `/admin/evaluation/application` · `/admin/evaluation/checklistrecommendation` · `/admin/evaluation/assessment`
 - `/admin/manageapplications/`
 - `/admin/manageaccounts/`
 - `/admin/managelogs/`
@@ -69,9 +72,17 @@ Strictly limited to routes and API endpoints directly observed on `https://sobps
 *(18 routes counting `/admin/dashboard/` + 17 sub-pages — every sidebar link loaded `HTTP 200`.)*
 
 ## Observed API Anomaly & Endpoints
-- `GET https://sobpsstaging.poolreno.com/api/sig/get` → **`HTTP 422 Unprocessable Content`** when loading `/admin/assessment/` *(parked — developers fixing per `DEC-05`)*.
-- `POST https://sobpsstaging.poolreno.com/api/attachment/upload` → **`HTTP 200 OK`** (`application_type: "pre"`).
-- `POST https://sobpsstaging.poolreno.com/api/pre/create` → **`HTTP 200 OK`** (creates Project Registration + triggers auto-assignment to Pre-Eval & Zoning).
+- `GET https://sobpsstaging.poolreno.com/api/sig/get` → **`HTTP 422 Unprocessable Content`** when loading `/admin/assessment/`, `preeval`, `inspector`, `assessor` *(parked — developers fixing per `DEC-05`)*.
+- `POST /api/attachment/upload` → `HTTP 200 OK` (`pre` & Step 4 `otheruploads`).
+- `POST /api/pre/create` → `HTTP 200 OK` (creates Project Registration + auto-assigns Pre-Eval & Zoning).
+- `POST /api/admin/create/checklist/other` · `POST /api/admin/create/recommendation` · `POST /api/admin/approve/application` → `HTTP 200 OK` (Pre-Eval & Zoning).
+- `POST /api/building/create` · `/api/building/create/{plumbing,mechanical,sanitary,electrical,civil_structural,architecture}` · `POST /api/building/submit` (`201`) · `POST /api/other_uploads/status` (`200`).
+- `POST /api/admin/reassign/application` → `HTTP 200 OK` (`Add Evaluator` for multi-account roles).
+- `POST /api/checklist/approve` → `HTTP 200 OK` (`inspector`, `geodetic`, `sanitary_plumbing`, `electrical`, `mechanical`, `architect`, `civil`, `master_plumber`, `receiver`, `assessor`, `fire`).
+- `POST /api/evaluation/{plumbing|electrical|mechanical|architect|structural|master/plumber}/eval` → `HTTP 200 OK` (shared Assessment record).
+- `POST /api/schedule/create` (`200`) · `GET /api/schedule/fetch/all` · `POST /api/schedule/create/client` (`201`).
+- `POST /api/assessment/create` (`200`) · `POST /api/assessment/payment/info` (`201`) · `POST /api/assessment/payment/or` (`200`).
+- `POST /api/signatory/signing` (`200` — `.p12` OP & Permit signatures) · `POST /api/admin/approve/issuance` (`200` — releases Permit No.).
 
 ## File Upload Limit Notes (Observed Across Portals)
 - Public `/register` `Representative` PRC/PTR specimen PDF: **max 10 MB** (PDF only).

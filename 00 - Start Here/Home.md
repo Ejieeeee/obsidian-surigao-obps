@@ -21,14 +21,17 @@ Centralized, sanitized Obsidian knowledge vault for the **Surigao City Online Bu
 ## Start Here
 - [[OBPS Project Plan]] — Phased test-first → document → GitHub → video roadmap
 - [[OBPS Staging Initial Discovery]] — Verified read-only public discovery of `https://sobpsstaging.poolreno.com/`
-- [[OBPS Admin and Super Admin Portal]] — Complete read-only audit of all **18 Admin/Superadmin screens** & `Manage Accounts`
-- [[OBPS Applicant and Owner Portal]] — Complete read-only audit across all **6 permit types**, forms, uploads & PO cross-check
-- [[Observed Routes and UI Architecture]] — Public + Owner + Admin routes, upload limits & API anomalies
+- [[OBPS Admin and Super Admin Portal]] — Complete audit of all **18 Admin/Superadmin screens**, `Manage Schedule` & `Add Evaluator` multi-account rule
+- [[OBPS Applicant and Owner Portal]] — Complete audit across all **6 permit types**, forms, uploads & PO cross-check
+- [[OBPS Pre-Evaluation and Zoning Portal]] — Live-verified 3-step Project Registration (`Checklist` → `Zoning` → `Approved`) & `OBPS-BR-006` / `009`
+- [[OBPS Evaluation and Inspection Portal]] — Live-verified Inspector gate, 8-trade evaluations, `Add Evaluator`, and `Fire Marshal` (`OBPS-BR-003`)
+- [[OBPS Receiving Assessment Fire and Issuance Portal]] — Live-verified Visit booking, Hard Copy, OP computation, Payment Mode, OR, FSEC & Permit Issuance
+- [[Observed Routes and UI Architecture]] — Public + Owner + Admin/Staff routes, upload limits & live API endpoints
 - [[OBPS Process Flows Reference]] — All **6 official process flows** (Registration, Status, Building, Occupancy, Standalone, Admin)
-- [[OBPS Roles Slot Matrix]] — Live-verified catalog of all **22 OBPS roles** (17/20 staff roles populated + 19 Applicants + `Superadmin`)
+- [[OBPS Roles Slot Matrix]] — Live-verified catalog of all **22 OBPS roles** (18 staging accounts stored in `Local Accounts Vault`)
 - [[OBPS Business Rules Reference]] — **16 atomic business rules** from flows, PO checklist, and staging discovery
 - [[OBPS Owner Decisions Log]] — Confirmed vault, testing, and unassigned-role decisions
-- [[OBPS End-to-End Building Permit Test Log]] — Live test tracker (`26-000074-SOBPS` Stage 1 **Passed**)
+- [[OBPS End-to-End Building Permit Test Log]] — Track 1 **Completed** (`26-000074-SOBPS` Disapproved; **`26-000075-SOBPS` → Permit `26-07-00000049-BA`**)
 - [[SRC-GDOC-001 OBPS Process Flow and Unfinished Manual]] — Google Doc reference & manual form fields
 - [[SRC-GDOC-002 OBPS Purchase Order Checklist]] — Baseline deliverables & Jun–Dec 2026 revision log
 - [[Source Inventory]] — Staging URL & Google Docs references

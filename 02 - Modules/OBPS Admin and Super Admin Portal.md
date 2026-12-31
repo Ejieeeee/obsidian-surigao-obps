@@ -86,3 +86,7 @@ Verified read-only audit conducted **2026-12-31** while signed in as **`Superadm
 3. **Missing Status & Verification Controls in `Manage Accounts`:** No `Active`/`Inactive` or `Verified`/`Unverified` column, filter, toggle, or **`Resend Verification Email`** action (despite `Registration Flow` Step 5 stating Admin assists with email issues).
 4. **UI Header Typos:** `/admin/manageapplications/` prints **`Appication Type`** and **`Wih Pre-Eval`**; `/admin/manageroles/` prints **`Created ( by Date)`** and **`Updated ( by Date)`**.
 5. **Async Counter Flash:** `Registered Applicants: 0` flashes briefly before populating `19`.
+
+## 6. Operational Prerequisites Verified Live (`2026-12-31`)
+- **`Manage Schedule` (`/admin/manageschedule/`):** Supports **`1 Day`** and **`Multiple Days`** (`Date`, `Time (From)`, `Time (To)`, `Slots` → `POST /api/schedule/create`). Active future/today slots **must** exist or `Owner → Schedule a Visit` displays an empty time-slot box and blocks `Receiver → Approved`. *(Staging slot `2026-12-31`, `14:00–23:00`, `10` slots added during Track 1.)*
+- **Multi-Account Evaluator Assignment (`Add Evaluator`):** Per Admin Function #5, OBPS only auto-assigns roles with **1** account; roles with **2+ accounts** (`Architect`, `Civil/Structural`, `Master Plumber`) require manual assignment via `Admin → Evaluation → ⋮ → Add Evaluator` (`POST /api/admin/reassign/application`). Without them, `Assessor` stays locked!
