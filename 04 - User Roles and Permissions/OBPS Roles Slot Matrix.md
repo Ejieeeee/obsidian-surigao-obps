@@ -22,7 +22,7 @@ Sanitized matrix of **all 22 exact system roles** confirmed live inside `/admin/
 | --- | --- | ---: | :---: | --- |
 | 0 | `Superadmin` *(not listed in 40-row table)* | 1 | — | **Stored in Local Accounts Vault** (verified login) |
 | 1 | `Admin` | 1 | No (0/1) | **Stored in Local Accounts Vault** |
-| 2 | `Applicant` *(self-registered; not in Add Account dropdown)* | 19 | No (0/19) | Needs legit verifiable email for new demo accounts |
+| 2 | `Applicant` *(self-registered; not in Add Account dropdown)* | 19 | No (0/19) | Demo **`Owner`** account (`Juan Dela Cruz`) stored in `Local Accounts Vault` — authorized for all application types (`DEC-04`) |
 | 3 | `Pre-Evaluator` | 1 | Yes (1/1) | Existing account in staging (creds pending) |
 | 4 | `Inspector` (`#9`) | 1 | Yes (1/1) | Existing account in staging (prerequisite lock `OBPS-BR-002`) |
 | 5 | `Assessor` (`OCBO Assessor`) | 1 | Yes (1/1) | Existing account in staging |
@@ -37,9 +37,9 @@ Sanitized matrix of **all 22 exact system roles** confirmed live inside `/admin/
 | 14 | `Fire Evaluator` (`#8` `Fire Marshal — FSEC`) | 1 | Yes (1/1) | Existing account in staging (post-payment gate `OBPS-BR-003`) |
 | 15 | `Receiver` | 1 | Yes (1/1) | Existing account in staging (`For Receiving` queue only) |
 | 16 | `Zoning Evaluator` (`#10`) | 2 | Yes (2/2) | 2 existing accounts in staging |
-| 17 | `Officer In Charge` *(new role discovered in staging!)* | **0** | — | **No account created yet** |
-| 18 | `Chief, Inspection and Enforcement Division` *(`Chief PID`)* | **0** | — | **No account created yet** |
-| 19 | `Chief, Processing and Evaluation Division` *(`Chief PED`)* | **0** | — | **No account created yet** |
+| 17 | `Officer In Charge` | **0** | — | **Ready for assigning** (do not create per `DEC-03`) |
+| 18 | `Chief, Inspection and Enforcement Division` *(`Chief PID`)* | **0** | — | **Ready for assigning** (do not create per `DEC-03`) |
+| 19 | `Chief, Processing and Evaluation Division` *(`Chief PED`)* | **0** | — | **Ready for assigning** (do not create per `DEC-03`) |
 | 20 | `Master Plumber` | 2 | Yes (2/2) | 2 existing accounts in staging (`OBPS-BR-004`) |
 | 21 | `City Assessors Officer` | 1 | No (0/1) | Existing account in staging (read-only approved permits) |
 

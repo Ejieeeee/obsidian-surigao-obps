@@ -26,6 +26,7 @@ Centralized, sanitized Obsidian knowledge vault for the **Surigao City Online Bu
 - [[OBPS Process Flows Reference]] — All **6 official process flows** (Registration, Status, Building, Occupancy, Standalone, Admin)
 - [[OBPS Roles Slot Matrix]] — Live-verified catalog of all **22 OBPS roles** (17/20 staff roles populated + 19 Applicants + `Superadmin`)
 - [[OBPS Business Rules Reference]] — **16 atomic business rules** from flows, PO checklist, and staging discovery
+- [[OBPS Owner Decisions Log]] — Confirmed vault, testing, and unassigned-role decisions
 - [[SRC-GDOC-001 OBPS Process Flow and Unfinished Manual]] — Google Doc reference & manual form fields
 - [[SRC-GDOC-002 OBPS Purchase Order Checklist]] — Baseline deliverables & Jun–Dec 2026 revision log
 - [[Source Inventory]] — Staging URL & Google Docs references
