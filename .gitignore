@@ -1,3 +1,6 @@
+# Local Obsidian Plugin Config & Tokens (NEVER commit)
+.obsidian/
+
 # Secrets & Credentials (NEVER commit)
 .env
 .env.*
