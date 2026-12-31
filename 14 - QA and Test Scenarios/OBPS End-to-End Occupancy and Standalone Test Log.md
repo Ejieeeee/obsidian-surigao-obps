@@ -62,6 +62,7 @@ Retested end-to-end without re-submitting `Certificate of Occupancy` (no 3rd dup
   1. Initial load of `/admin/assessment/` succeeded with **`0` `500` errors**.
   2. Clicking **`Submit`** crashed with **`500 POST /api/assessment/create`** (`TypeError: Cannot access offset of type string on string`, `ComputationSheetController.php:281`), leaving partial item **`144`**.
   3. Reloading `/admin/assessment/` then crashed with **`500 GET /api/assessment/op/item/144`** (`Error: Attempt to assign property "has_additional_payment" on null`, `ComputationSheetController.php:2880`) — identical to `26-00052-SOBPS` item **`143`**.
+  4. **Retest with `Actual Area* = 120`:** Expanded `I - OCCUPANCY ASSESSMENT`, filled **`Actual Area*` (`input[type="text"]`) = `"120"`** (`"items_occupancy": true, "actual_area": "120"`), and resubmitted — **`POST /api/assessment/create` STILL returned `500` at line `281`**, proving the crash is a backend defect and **not** a missing field. *(Cleanup checklist saved in [[OBPS Staging Test Data Cleanup Checklist]].)*
 
 ### Occupancy Staging Defects Logged for Developers (`OBPS-GAP-013`)
 1. **[BLOCKING] `HTTP 500` on Assessor Submit (`POST /api/assessment/create`):**
