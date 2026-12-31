@@ -22,3 +22,4 @@ updated: 2026-12-31
 | `OBPS-GAP-003` | GitHub Remote | New GitHub repository URL for `Surigao OBPS` not yet created/provided for `git remote add origin` and push. | Medium | Open |
 | `OBPS-GAP-004` | Scope Clarification | Confirm whether **`Evaluator — Fire`** is required inside OBPS staging or handled externally. | Medium | Open |
 | `OBPS-GAP-005` | Workflow Verification | Exact routing sequence, evaluation forms, fee assessment formulas, and permit outputs remain unverified until live testing across roles completes. | High | Open |
+| `OBPS-GAP-006` | Registration Gate | Demo `Representative` self-registration requires PRC/PTR/TIN fields + PDF upload (max 10 MB); confirm whether to register using clearly labeled staging test data + sample PDF, or register a `Building Owner` account first (no upload required). | Medium | Open |

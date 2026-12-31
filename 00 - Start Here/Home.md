@@ -20,6 +20,7 @@ Centralized, sanitized Obsidian knowledge vault for the **Surigao City Online Bu
 
 ## Start Here
 - [[OBPS Project Plan]] — Phased test-first → document → GitHub → video roadmap
+- [[OBPS Staging Initial Discovery]] — Verified read-only findings from `https://sobpsstaging.poolreno.com/`
 - [[OBPS Roles Slot Matrix]] — Sanitized catalog of all **16 OBPS roles**
 - [[Source Inventory]] — Staging URL & pending Google Docs references
 - [[Knowledge Gaps Register]] — Open items, pending credentials, and blockers
