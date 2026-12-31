@@ -19,4 +19,4 @@ updated: 2026-12-31
 | --- | --- | --- | --- | --- |
 | `SRC-WEB-001` | OBPS Staging Site | Live Web App | https://sobpsstaging.poolreno.com/ | Public discovery complete ([[OBPS Staging Initial Discovery]]) |
 | `SRC-GDOC-001` | Process Flow & Unfinished OBPS User Manual | Google Doc | https://docs.google.com/document/d/1D0fqXCg4mCJezx-zhf-aIkRg4e6SbO6Qi55o-OXKlGc/edit | **Analyzed** ([[SRC-GDOC-001 OBPS Process Flow and Unfinished Manual]]) |
-| `SRC-GDOC-002` | OBPS Purchase Order | Google Doc | *Pending URL from owner* | Pending (`OBPS-GAP-001`) |
+| `SRC-GDOC-002` | OBPS Purchase Order Checklist | Google Doc | https://docs.google.com/document/d/1KfmHwHgicwrvthzPp3WKhff5-txlbq-FPKmctAnFHS4/edit | **Analyzed** ([[SRC-GDOC-002 OBPS Purchase Order Checklist]]) |

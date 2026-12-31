@@ -17,8 +17,8 @@ updated: 2026-12-31
 
 | Gap ID | Category | Description | Priority | Status |
 | --- | --- | --- | --- | --- |
-| `OBPS-GAP-001` | Pending Sources | Process Flow & Unfinished Manual (`SRC-GDOC-001`) **ingested**; **Purchase Order** Google Doc (`SRC-GDOC-002`) still pending URL. | Low | Partially Resolved |
-| `OBPS-GAP-002` | Pending Credentials | Staging test credentials for Admin, Evaluators, Inspector, Master Plumber, Receiver, Assessor, Building Official, and 5 flowchart roles not yet populated in `Local Accounts Vault`. | High | Open |
+| `OBPS-GAP-001` | Pending Sources | Both `SRC-GDOC-001` (Process Flow & Unfinished Manual) and `SRC-GDOC-002` (Purchase Order Checklist) **ingested**. | — | **Resolved** |
+| `OBPS-GAP-002` | Pending Credentials | `Super Admin` and `Admin` stored in `Local Accounts Vault`; remaining evaluator/staff/applicant accounts still to inspect or create inside Admin `Manage Accounts`. | High | Partially Resolved |
 | `OBPS-GAP-003` | GitHub Sync Pending | `.obsidian/plugins/git-obsi-sync` mirrored targeting `Ejieeeee/obsidian-surigao-obps` (`.obsidian/` gitignored); pending first open/sync inside Obsidian desktop app. | Medium | Open |
 | `OBPS-GAP-004` | Scope Clarification | **`Evaluator — Fire` (`Fire Marshal — FSEC`)** confirmed required for **Building & Occupancy** permits and omitted on **Standalone** permits (`SRC-GDOC-001`). | — | **Resolved** |
 | `OBPS-GAP-005` | Workflow Verification | Official swimlane flows documented ([[OBPS Process Flows Reference]]); live authenticated end-to-end execution across roles still pending credentials. | High | Open |
