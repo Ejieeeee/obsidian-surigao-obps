@@ -39,12 +39,12 @@ Strictly limited to routes and API endpoints directly observed on `https://sobps
 - `/faqs` — 23 FAQ Accordions (5 sections)
 - `/application/feedback/form` — Client Feedback Portal
 - **Building:** `/application/unified/building/single/`, `.../projectregistration/`, `/application/unified/building/checklist/{preevaluation,buildingpermit,otherpermits,otheruploads}/`, `/application/unified/building/scheduleavisit`, `/application/unified/building/proceedtopayment`
-- **Occupancy:** `/application/unified/occupancy/single/`, `/application/unified/occupancy/checklist/{electricalpermit,mechanicalpermit,electronicspermit,sanitarypermit,civilstructuralpermit,architecturepermit,completion,occupancy,otheruploads}`
+- **Occupancy:** `/application/unified/occupancy/single/`, `/application/unified/occupancy/bulk/`, `/application/unified/occupancy/scheduleavisit`, `/application/unified/occupancy/checklist/{electricalpermit,mechanicalpermit,electronicspermit,sanitarypermit,civilstructuralpermit,architecturepermit,completion,occupancy,otheruploads}`
 - **Standalone:**
-  - `/application/standalone/demolition/` (`.../checklist/demolitionpermit`, `.../otheruploads`)
-  - `/application/standalone/excavationembankment` (`.../checklist/excavationpermit`, `.../otheruploads`)
-  - `/application/standalone/fencing/` (`.../checklist/fencingpermit`, `.../otheruploads`)
-  - `/application/standalone/temporarysidewalkandoccupancy/` (`.../checklist/temporarypermit`, `.../otheruploads`)
+  - `/application/standalone/demolition/` (`.../checklist/demolitionpermit`, `.../otheruploads`, `.../scheduleavisit`)
+  - `/application/standalone/excavationembankment` (`.../checklist/excavationpermit`, `.../otheruploads`, `.../scheduleavisit`)
+  - `/application/standalone/fencing/` (`.../checklist/fencingpermit`, `.../otheruploads`, `.../scheduleavisit`)
+  - `/application/standalone/temporarysidewalkandoccupancy/` (`.../checklist/temporarypermit`, `.../otheruploads`, `.../scheduleavisit`)
 
 ## Authenticated Admin / Superadmin Routes (17 Verified)
 - `/admin/dashboard/`
@@ -81,6 +81,9 @@ Strictly limited to routes and API endpoints directly observed on `https://sobps
 - `POST /api/checklist/approve` → `HTTP 200 OK` (`inspector`, `geodetic`, `sanitary_plumbing`, `electrical`, `mechanical`, `architect`, `civil`, `master_plumber`, `receiver`, `assessor`, `fire`).
 - `POST /api/evaluation/{plumbing|electrical|mechanical|architect|structural|master/plumber}/eval` → `HTTP 200 OK` (shared Assessment record).
 - `POST /api/schedule/create` (`200`) · `GET /api/schedule/fetch/all` · `POST /api/schedule/create/client` (`201`).
+  - **Live Bug:** `GET /api/schedule/fetch/client/{clientId}/{appNo}/` returns **`HTTP 404`** on **Occupancy** because the frontend omits the trailing `occupancy` segment (Building passes `/building`, Demolition passes `/demolition` → both `HTTP 200`).
+- `POST /api/occupancy/certificate_completion` · `POST /api/occupancy/certificate_occupancy` · `POST /api/occupancy/inspector_certificate_completion` (`200`).
+- `POST /api/ancillary/demolition` · `/api/ancillary/excavation/ground/preparation` · `/api/ancillary/fencing` · `/api/ancillary/temporary/sidewalk/enclosure/occupancy` (`200`).
 - `POST /api/assessment/create` (`200`) · `POST /api/assessment/payment/info` (`201`) · `POST /api/assessment/payment/or` (`200`).
 - `POST /api/signatory/signing` (`200` — `.p12` OP & Permit signatures) · `POST /api/admin/approve/issuance` (`200` — releases Permit No.).
 
