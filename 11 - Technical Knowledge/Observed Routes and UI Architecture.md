@@ -84,7 +84,7 @@ Strictly limited to routes and API endpoints directly observed on `https://sobps
   - **Live Bug:** `GET /api/schedule/fetch/client/{clientId}/{appNo}/` returns **`HTTP 404`** on **Occupancy** because the frontend omits the trailing `occupancy` segment (Building passes `/building`, Demolition passes `/demolition` → both `HTTP 200`).
 - `POST /api/occupancy/certificate_completion` · `POST /api/occupancy/certificate_occupancy` · `POST /api/occupancy/inspector_certificate_completion` (`200`).
 - `POST /api/ancillary/demolition` · `/api/ancillary/excavation/ground/preparation` · `/api/ancillary/fencing` · `/api/ancillary/temporary/sidewalk/enclosure/occupancy` (`200`).
-- `POST /api/assessment/create` (`200`) · `POST /api/assessment/payment/info` (`201`) · `POST /api/assessment/payment/or` (`200`).
+- `POST /api/assessment/create` (`200` on Building & Standalone; **`HTTP 500` on Occupancy `26-00052-SOBPS`**: `TypeError: Cannot access offset of type string on string` at `ComputationSheetController.php:281`) · `GET /api/assessment/op/item/143` (**`HTTP 500` on Occupancy**: `Attempt to assign property "has_additional_payment" on null` at `ComputationSheetController.php:2880`) · `POST /api/assessment/payment/info` (`201`) · `POST /api/assessment/payment/or` (`200`).
 - `POST /api/signatory/signing` (`200` — `.p12` OP & Permit signatures) · `POST /api/admin/approve/issuance` (`200` — releases Permit No.).
 
 ## File Upload Limit Notes (Observed Across Portals)

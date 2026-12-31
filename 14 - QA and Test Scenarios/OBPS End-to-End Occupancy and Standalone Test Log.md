@@ -34,7 +34,7 @@ Live staging test results following Track 1 (`26-000075-SOBPS` → Building Perm
 
 ## Track 2 — Occupancy Application (`26-00052-SOBPS`, linked to `26-07-00000049-BA`)
 
-**Status:** **Parked at staging `HTTP 404` bug** (per `DEC-05` — do not bypass; logged for developers).
+**Status:** **Parked at `Assessor` backend `HTTP 500` blockers** (per `DEC-05` — do not bypass; logged for developers).
 
 ### Executed Steps
 | Stage | Actor | Result | Evidence / Notes |
@@ -47,14 +47,22 @@ Live staging test results following Track 1 (`26-000075-SOBPS` → Building Perm
 | **6. Evaluator Assignment** | `Admin` | **Pass (`200`)** | Auto-assigned: `Geodetic`, `Fire Marshal` (`4, 5, 6, 7, 11` = `N/A`). Manually added `Architect Test` & `Civil Test` (`POST /api/admin/reassign/application`). |
 | **7. Trade Approvals (3)** | `Geodetic`, `Architect`, `Civil` | **Pass (`200`)** | Filled required `date_proposed_actual`, `date_expected_actual`, `floor_area_actual: 120`, `actual_height: 6` (`POST /api/occupancy/inspector_certificate_completion`); approved (`id: 2479, 2480, 2481`). Unlocked `Receiver`. |
 | **8. Schedule Visit Unlock** | `Receiver` | **Pass** | `Proceed to Schedule a Visit` enabled and clicked cleanly. |
-| **9. Owner Visit Booking** | `Owner` | **Blocked (`HTTP 404`)** | `/application/unified/occupancy/scheduleavisit` throws *"Apologies for the issues you have encountered..."* modal due to **`404 GET /api/schedule/fetch/client/14/26-00052-SOBPS/`** (omits trailing **`occupancy`** path segment). Keeps `Receiver → Approved` disabled. |
+| **9. Owner Visit Booking** | `Owner` | **Pass (After Dismissing `404`)** | `/application/unified/occupancy/scheduleavisit` throws a dismissible `404 GET /api/schedule/fetch/client/14/26-00052-SOBPS/` modal (omits trailing **`occupancy`**); after dismissing it, booking `Dec. 31, 2026 | 16:00–23:59` succeeded and updated row to **`Reschedule visit`**. |
+| **10. Hard Copy Comparison** | `Receiver` | **Pass (`200`)** | `Approved` enabled and clicked (`POST /api/checklist/approve`); **`Claim Stub`** now live on `Owner` row **`26-00052-SOBPS`**. |
+| **11. Transaction Computation** | `Assessor` | **Blocked (`HTTP 500`)** | Fails on load (`500 GET /api/assessment/op/item/143`) AND on submit (`500 POST /api/assessment/create`) inside `ComputationSheetController.php`. Prevents `OP` signing, `Payment Mode`, `OR`, `Fire FSEC`, and `Occupancy Permit Issuance`. |
 
 ### Occupancy Staging Defects Logged for Developers (`OBPS-GAP-013`)
-1. **Blocking `HTTP 404` on Schedule a Visit:** Frontend requests `/api/schedule/fetch/client/14/26-00052-SOBPS/` without the trailing `/occupancy` segment (compare Building's working `/building` and Demolition's working `/demolition`).
-2. **Duplicate Application Creation:** Submitting `Certificate of Completion` created **`26-00051-SOBPS`** (`id: 52`), then submitting `Certificate of Occupancy` created a second row **`26-00052-SOBPS`** (`id: 53`) for the same Building Permit `26-07-00000049-BA`.
-3. **Wrong Redirect on `Proceed`:** Confirming `Certificate of Occupancy` redirected to `/application/unified/occupancy/bulk/` instead of `/application/unified/occupancy/single/`.
-4. **Unmarked Required Contractor Fields (`HTTP 422`):** `Certificate of Completion` rejects 5 unmarked fields (`contractor_pcab_no`, `contractor_pcab_validity`, `contractor_tin`, `contractor_complete_address`, `contractor_contact`); `Click here` copy button only copies name fields.
-5. **Minor Typos:** `Tax Decleration`, `ACOMPLISHED`, `Ventillation`, `Pheumatics Tubes`, `bells Buzzer`, `Spo. Aircon` / `Spo Cooking Unit`.
+1. **[BLOCKING] `HTTP 500` on Assessor Load (`GET /api/assessment/op/item/143`):**
+   - `Error`: `Attempt to assign property "has_additional_payment" on null`
+   - `ComputationSheetController.php`, line `2880` (`orderOfPaymentItems()`).
+2. **[BLOCKING] `HTTP 500` on Assessor Submit (`POST /api/assessment/create`):**
+   - `TypeError`: `Cannot access offset of type string on string`
+   - `ComputationSheetController.php`, line `281` (`create()`).
+3. **[NON-BLOCKING] `HTTP 404` Modal on Schedule a Visit:** Frontend requests `/api/schedule/fetch/client/14/26-00052-SOBPS/` without the trailing `/occupancy` segment (Building passes `/building`, Demolition passes `/demolition`). Dismissing the modal allows booking once an active future-`time_from` slot exists.
+4. **[HIGH] Duplicate Application Creation:** Submitting `Certificate of Completion` created **`26-00051-SOBPS`** (`id: 52`), then submitting `Certificate of Occupancy` created a second row **`26-00052-SOBPS`** (`id: 53`) for the same Building Permit `26-07-00000049-BA`.
+5. **[MEDIUM] Wrong Redirect on `Proceed`:** Confirming `Certificate of Occupancy` redirected to `/application/unified/occupancy/bulk/` instead of `/application/unified/occupancy/single/`.
+6. **[MEDIUM] Unmarked Required Contractor Fields (`HTTP 422`):** `Certificate of Completion` rejects 5 unmarked fields (`contractor_pcab_no`, `contractor_pcab_validity`, `contractor_tin`, `contractor_complete_address`, `contractor_contact`); `Click here` copy button only copies name fields.
+7. **[LOW] Minor Typos:** `Tax Decleration`, `ACOMPLISHED`, `Ventillation`, `Pheumatics Tubes`, `bells Buzzer`, `Spo. Aircon` / `Spo Cooking Unit`.
 
 ---
 
