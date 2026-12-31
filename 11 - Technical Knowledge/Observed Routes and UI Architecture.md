@@ -68,8 +68,10 @@ Strictly limited to routes and API endpoints directly observed on `https://sobps
 
 *(18 routes counting `/admin/dashboard/` + 17 sub-pages — every sidebar link loaded `HTTP 200`.)*
 
-## Observed API Anomaly
-- `GET https://sobpsstaging.poolreno.com/api/sig/get` → **`HTTP 422 Unprocessable Content`** when loading `/admin/assessment/`.
+## Observed API Anomaly & Endpoints
+- `GET https://sobpsstaging.poolreno.com/api/sig/get` → **`HTTP 422 Unprocessable Content`** when loading `/admin/assessment/` *(parked — developers fixing per `DEC-05`)*.
+- `POST https://sobpsstaging.poolreno.com/api/attachment/upload` → **`HTTP 200 OK`** (`application_type: "pre"`).
+- `POST https://sobpsstaging.poolreno.com/api/pre/create` → **`HTTP 200 OK`** (creates Project Registration + triggers auto-assignment to Pre-Eval & Zoning).
 
 ## File Upload Limit Notes (Observed Across Portals)
 - Public `/register` `Representative` PRC/PTR specimen PDF: **max 10 MB** (PDF only).
