@@ -22,7 +22,8 @@ Centralized, sanitized Obsidian knowledge vault for the **Surigao City Online Bu
 - [[OBPS Project Plan]] — Phased test-first → document → GitHub → video roadmap
 - [[OBPS Staging Initial Discovery]] — Verified read-only public discovery of `https://sobpsstaging.poolreno.com/`
 - [[OBPS Admin and Super Admin Portal]] — Complete read-only audit of all **18 Admin/Superadmin screens** & `Manage Accounts`
-- [[Observed Routes and UI Architecture]] — Public + authenticated routes & API anomalies
+- [[OBPS Applicant and Owner Portal]] — Complete read-only audit across all **6 permit types**, forms, uploads & PO cross-check
+- [[Observed Routes and UI Architecture]] — Public + Owner + Admin routes, upload limits & API anomalies
 - [[OBPS Process Flows Reference]] — All **6 official process flows** (Registration, Status, Building, Occupancy, Standalone, Admin)
 - [[OBPS Roles Slot Matrix]] — Live-verified catalog of all **22 OBPS roles** (17/20 staff roles populated + 19 Applicants + `Superadmin`)
 - [[OBPS Business Rules Reference]] — **16 atomic business rules** from flows, PO checklist, and staging discovery

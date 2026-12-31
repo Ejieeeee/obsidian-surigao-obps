@@ -33,6 +33,19 @@ Strictly limited to routes and API endpoints directly observed on `https://sobps
 - `/privacy` — Privacy Policy
 - `/termofservice` — Terms of Service
 
+## Authenticated Applicant / Owner Routes (Verified `HTTP 200`)
+- `/application/` — Category Cards (Unified & Standalone)
+- `/myprofile` — Owner Profile & Change Password
+- `/faqs` — 23 FAQ Accordions (5 sections)
+- `/application/feedback/form` — Client Feedback Portal
+- **Building:** `/application/unified/building/single/`, `.../projectregistration/`, `/application/unified/building/checklist/{preevaluation,buildingpermit,otherpermits,otheruploads}/`
+- **Occupancy:** `/application/unified/occupancy/single/`, `/application/unified/occupancy/checklist/{electricalpermit,mechanicalpermit,electronicspermit,sanitarypermit,civilstructuralpermit,architecturepermit,completion,occupancy,otheruploads}`
+- **Standalone:**
+  - `/application/standalone/demolition/` (`.../checklist/demolitionpermit`, `.../otheruploads`)
+  - `/application/standalone/excavationembankment` (`.../checklist/excavationpermit`, `.../otheruploads`)
+  - `/application/standalone/fencing/` (`.../checklist/fencingpermit`, `.../otheruploads`)
+  - `/application/standalone/temporarysidewalkandoccupancy/` (`.../checklist/temporarypermit`, `.../otheruploads`)
+
 ## Authenticated Admin / Superadmin Routes (17 Verified)
 - `/admin/dashboard/`
 - `/admin/preevaluation/`
@@ -60,4 +73,6 @@ Strictly limited to routes and API endpoints directly observed on `https://sobps
 
 ## File Upload Limit Notes (Observed Across Portals)
 - Public `/register` `Representative` PRC/PTR specimen PDF: **max 10 MB** (PDF only).
+- Owner `Building` & all `4 Standalone` uploads: **max 20 MB** (PDF only; Building Architectural Plans requires **OCR PDF**).
+- Owner `Occupancy` uploads: **max 15 MB** (PDF only).
 - Admin `Manage Accounts > Add Esignature`: Signature Logo PNG/image **max 2 MB**; `.p12` Digital Signature **max 2 MB**.
