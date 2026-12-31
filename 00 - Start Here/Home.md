@@ -33,7 +33,7 @@ Centralized, sanitized Obsidian knowledge vault for the **Surigao City Online Bu
 - [[OBPS Business Rules Reference]] — **16 atomic business rules** from flows, PO checklist, and staging discovery
 - [[OBPS Owner Decisions Log]] — Confirmed vault, testing, and unassigned-role decisions
 - [[OBPS End-to-End Building Permit Test Log]] — Track 1 **Completed** (`26-000074-SOBPS` Disapproved; **`26-000075-SOBPS` → Permit `26-07-00000049-BA`**)
-- [[OBPS End-to-End Occupancy and Standalone Test Log]] — Track 2 (`26-00052-SOBPS`, `Claim Stub` live, parked at `Assessor HTTP 500`) & Track 3 (**4/4 Standalone permits ISSUED**)
+- [[OBPS End-to-End Occupancy and Standalone Test Log]] — Track 2 (`26-00051` & `26-00052`, both `Claim Stub` live, both hit `Assessor HTTP 500`) & Track 3 (**4/4 Standalone permits ISSUED**)
 - [[SRC-GDOC-001 OBPS Process Flow and Unfinished Manual]] — Google Doc reference & manual form fields
 - [[SRC-GDOC-002 OBPS Purchase Order Checklist]] — Baseline deliverables & Jun–Dec 2026 revision log
 - [[Source Inventory]] — Staging URL & Google Docs references

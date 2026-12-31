@@ -51,15 +51,29 @@ Live staging test results following Track 1 (`26-000075-SOBPS` → Building Perm
 | **10. Hard Copy Comparison** | `Receiver` | **Pass (`200`)** | `Approved` enabled and clicked (`POST /api/checklist/approve`); **`Claim Stub`** now live on `Owner` row **`26-00052-SOBPS`**. |
 | **11. Transaction Computation** | `Assessor` | **Blocked (`HTTP 500`)** | Fails on load (`500 GET /api/assessment/op/item/143`) AND on submit (`500 POST /api/assessment/create`) inside `ComputationSheetController.php`. Prevents `OP` signing, `Payment Mode`, `OR`, `Fire FSEC`, and `Occupancy Permit Issuance`. |
 
+### Retest on Duplicate Record `26-00051-SOBPS` (`id: 52`, linked to same `building_id: 69`)
+Retested end-to-end without re-submitting `Certificate of Occupancy` (no 3rd duplicate created):
+- **Shared Records Confirmed:** Both `26-00051-SOBPS` (`id: 52`) and `26-00052-SOBPS` (`id: 53`) reference the **exact same** `certificate_completion` (`id: 32`) and `certificate_occupancy` (`id: 34`) records.
+- **Uploads & Trade Approvals:** **13/13** PDFs uploaded (`other_uploads`, `id: 1247`), `Admin` manually added `Architect Test` & `Civil Test`, all 3 approved (`Geodetic` `2518`, `Architect` `2519`, `Civil` `2520`), `Receiver` unlocked `Schedule a Visit` (`2521`).
+- **SPA vs. Reload Bug Verified (`Schedule a Visit`):**
+  - Direct URL navigation or refreshing `/application/unified/occupancy/single/` wipes Vuex `application_type` to `""`, causing `404 GET /api/schedule/fetch/client/14/26-00051-SOBPS/` (fires `200 POST /api/concern_log/create` + renders a **buttonless `v-dialog--persistent`** error modal) and sending `application_type: ""` on `POST /api/schedule/create/client` (orphaned row invisible to `Receiver`, leaving `visit: null`).
+  - Navigating via **SPA click** (`Application` → **`OCCUPANCY APPLICATION`**) keeps `application_type: "occupancy"` in memory: **`200 GET /api/schedule/fetch/client/14/26-00051-SOBPS/occupancy`** (no modal!), **`201 POST /api/schedule/create/client`** (`id: 115`, `Dec. 31, 2026 | 16:00–23:59`), and **`Receiver → Approved` (`200 OK`)**!
+- **Exact `Assessor HTTP 500` Crash Sequence Confirmed:**
+  1. Initial load of `/admin/assessment/` succeeded with **`0` `500` errors**.
+  2. Clicking **`Submit`** crashed with **`500 POST /api/assessment/create`** (`TypeError: Cannot access offset of type string on string`, `ComputationSheetController.php:281`), leaving partial item **`144`**.
+  3. Reloading `/admin/assessment/` then crashed with **`500 GET /api/assessment/op/item/144`** (`Error: Attempt to assign property "has_additional_payment" on null`, `ComputationSheetController.php:2880`) — identical to `26-00052-SOBPS` item **`143`**.
+
 ### Occupancy Staging Defects Logged for Developers (`OBPS-GAP-013`)
-1. **[BLOCKING] `HTTP 500` on Assessor Load (`GET /api/assessment/op/item/143`):**
-   - `Error`: `Attempt to assign property "has_additional_payment" on null`
-   - `ComputationSheetController.php`, line `2880` (`orderOfPaymentItems()`).
-2. **[BLOCKING] `HTTP 500` on Assessor Submit (`POST /api/assessment/create`):**
+1. **[BLOCKING] `HTTP 500` on Assessor Submit (`POST /api/assessment/create`):**
    - `TypeError`: `Cannot access offset of type string on string`
-   - `ComputationSheetController.php`, line `281` (`create()`).
-3. **[NON-BLOCKING] `HTTP 404` Modal on Schedule a Visit:** Frontend requests `/api/schedule/fetch/client/14/26-00052-SOBPS/` without the trailing `/occupancy` segment (Building passes `/building`, Demolition passes `/demolition`). Dismissing the modal allows booking once an active future-`time_from` slot exists.
-4. **[HIGH] Duplicate Application Creation:** Submitting `Certificate of Completion` created **`26-00051-SOBPS`** (`id: 52`), then submitting `Certificate of Occupancy` created a second row **`26-00052-SOBPS`** (`id: 53`) for the same Building Permit `26-07-00000049-BA`.
+   - `ComputationSheetController.php`, line `281` (`create()`). Fails on **both** `26-00051-SOBPS` and `26-00052-SOBPS`, creating a partial assessment item (`144` / `143`).
+2. **[BLOCKING] `HTTP 500` on Subsequent Assessor Loads (`GET /api/assessment/op/item/{143|144}`):**
+   - `Error`: `Attempt to assign property "has_additional_payment" on null`
+   - `ComputationSheetController.php`, line `2880` (`orderOfPaymentItems()`). Caused by the partial record left behind when `create()` throws.
+3. **[HIGH] Vuex `application_type` Lost on Refresh / Direct URL (`/scheduleavisit` `404` + Buttonless Modal + Orphaned Visit):**
+   - Refreshing or directly visiting `/application/unified/occupancy/single/` clears `application_type` to `""`. Frontend requests `/api/schedule/fetch/client/14/{appNo}/` (`404`, triggers `200 POST /api/concern_log/create` and a **buttonless `v-dialog--persistent`** overlay that cannot be closed by `Escape` or outside click), and sends `application_type: ""` on `POST /api/schedule/create/client` (invisible to `Receiver` because `/api/occupancy/fetch` returns `visit: null`).
+   - Navigating via SPA click (`Application` → `OCCUPANCY APPLICATION`) preserves `application_type: "occupancy"` and succeeds (`200` / `201`, no modal).
+4. **[HIGH] Duplicate Application Creation & Shared Cert IDs:** Submitting `Certificate of Completion` created **`26-00051-SOBPS`** (`id: 52`), then submitting `Certificate of Occupancy` created a second row **`26-00052-SOBPS`** (`id: 53`) for the same Building Permit `26-07-00000049-BA`, both pointing to shared `certificate_completion.id=32` and `certificate_occupancy.id=34`.
 5. **[MEDIUM] Wrong Redirect on `Proceed`:** Confirming `Certificate of Occupancy` redirected to `/application/unified/occupancy/bulk/` instead of `/application/unified/occupancy/single/`.
 6. **[MEDIUM] Unmarked Required Contractor Fields (`HTTP 422`):** `Certificate of Completion` rejects 5 unmarked fields (`contractor_pcab_no`, `contractor_pcab_validity`, `contractor_tin`, `contractor_complete_address`, `contractor_contact`); `Click here` copy button only copies name fields.
 7. **[LOW] Minor Typos:** `Tax Decleration`, `ACOMPLISHED`, `Ventillation`, `Pheumatics Tubes`, `bells Buzzer`, `Spo. Aircon` / `Spo Cooking Unit`.
